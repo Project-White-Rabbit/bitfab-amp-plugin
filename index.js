@@ -17438,10 +17438,10 @@ var semver2 = __toESM(require_semver2(), 1);
 
 // ../bitfab-plugin-lib/dist/bakedSdkVersions.js
 var BAKED_SDK_VERSIONS = {
-  typescript: "0.82.12",
-  python: "0.82.12",
-  ruby: "0.78.6",
-  go: "0.78.6"
+  typescript: "0.82.13",
+  python: "0.82.13",
+  ruby: "0.78.7",
+  go: "0.78.7"
 };
 
 // ../bitfab-plugin-lib/dist/installedSdk.js
