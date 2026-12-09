@@ -15344,14 +15344,14 @@ var listTraceFunctions = {
 var searchTraces = {
   name: "search_traces",
   title: "Search Traces",
-  description: "Search and filter traces for a traced function. Returns matching traces with IDs, status, timestamps, total duration (ms), total token usage (in/out/cached/total), model, and output preview (all when available). Replay traces (from experiments) carry the same totals. Use get_traces for per-span duration, tokens, time-to-first-token, and model. Supports keyword search, date range, status filter, and regex matching. Use drillDown to refine previous results.",
+  description: "Search and filter traces for a traced function. Returns matching traces with IDs, status, timestamps, total duration (ms), total token usage (in/out/cached/total), model, and output preview (all when available). Replay traces (from experiments) carry the same totals. Use get_traces for per-span duration, tokens, time-to-first-token, and model. Supports keyword search over inputs and outputs, date range, status filter, and a regex on trace ID, name, function key and session ID. Use drillDown to refine previous results.",
   inputSchema: {
     traceFunctionKey: string2().describe("The trace function key to search"),
-    searchQuery: string2().optional().describe("Full-text keyword search"),
+    searchQuery: string2().optional().describe("Full-text keyword search over trace inputs and outputs"),
     status: _enum(["pending", "completed", "failed"]).optional().describe("Filter by trace status"),
     createdAfter: dateOnlyStringSchema.optional().describe("Only traces after this date (YYYY-MM-DD)"),
     createdBefore: dateOnlyStringSchema.optional().describe("Only traces before this date (YYYY-MM-DD)"),
-    traceFilterRegex: string2().optional().describe("Regex to filter trace output"),
+    traceFilterRegex: string2().optional().describe("Case-insensitive regex matched against the trace ID, name, function key and session ID only, never inputs or outputs. To find traces by what their inputs or outputs contain, use searchQuery."),
     limit: preprocess(parseJsonString, number2().int().min(1).max(50)).optional().describe("Max traces to return (default 10, max 50)"),
     drillDown: preprocess(parseJsonString, boolean2()).optional().describe("If true, merge with previous search filters to narrow results"),
     traceIds: preprocess(parseJsonString, array(uuid2())).optional().describe("Specific trace IDs to fetch"),
