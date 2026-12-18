@@ -69,7 +69,7 @@ describe("usage guide", () => {
         const firstTurn = turn("T-1");
         const secondTurn = turn("T-1");
         const otherThread = turn("T-2");
-        expect(firstTurn.message?.content).toContain("bitfab-replay --registry <registry-path>");
+        expect(firstTurn.message?.content).toContain("bitfab-run-scenarios --registry <registry-path>");
         expect(firstTurn.message?.content).toContain("`bitfab:setup`");
         expect(secondTurn.message).toBeUndefined();
         expect(otherThread.message?.content).toContain("--resume <experiment-id>");
@@ -109,17 +109,19 @@ describe("replay tagging", () => {
             thread: { id: "T-0f3c" },
         });
     }
-    it.skipIf(process.platform === "win32")("exports the thread id before a replay command", async () => {
-        expect(await toolCall("Bash", {
-            cmd: "pnpm exec bitfab-replay --registry r.ts summarize",
-            cwd: "/repo",
-        })).toEqual({
-            action: "modify",
-            input: {
-                cmd: "export AGENT_SESSION_ID='T-0f3c'; pnpm exec bitfab-replay --registry r.ts summarize",
+    it.skipIf(process.platform === "win32")("exports the thread id before a replay command under either name", async () => {
+        for (const command of ["bitfab-replay", "bitfab-run-scenarios"]) {
+            expect(await toolCall("Bash", {
+                cmd: `pnpm exec ${command} --registry r.ts summarize`,
                 cwd: "/repo",
-            },
-        });
+            })).toEqual({
+                action: "modify",
+                input: {
+                    cmd: `export AGENT_SESSION_ID='T-0f3c'; pnpm exec ${command} --registry r.ts summarize`,
+                    cwd: "/repo",
+                },
+            });
+        }
     });
     it("lets other shell commands run unchanged", async () => {
         expect(await toolCall("Bash", { cmd: "pnpm test" })).toEqual({
