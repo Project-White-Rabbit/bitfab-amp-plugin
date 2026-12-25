@@ -70,7 +70,7 @@ describe("usage guide", () => {
         const secondTurn = turn("T-1");
         const otherThread = turn("T-2");
         expect(firstTurn.message?.content).toContain("bitfab-run-scenarios --registry <registry-path>");
-        expect(firstTurn.message?.content).toContain("`bitfab:setup`");
+        expect(firstTurn.message?.content).toContain("https://docs.bitfab.ai/setup.md");
         expect(secondTurn.message).toBeUndefined();
         expect(otherThread.message?.content).toContain("--resume <experiment-id>");
     });

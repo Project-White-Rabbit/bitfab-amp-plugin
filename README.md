@@ -4,8 +4,8 @@ Bitfab plugin for [Amp](https://ampcode.com): capture real runs of your AI
 features as traces, replay them against your current code, and verify the
 change helped, all from Amp.
 
-The plugin registers three skills, the Bitfab tools, and the local commands the
-skills call. It is the same workflow the Claude Code, Cursor, and Codex plugins
+The plugin registers one skill, the Bitfab tools, and the local commands the
+skill calls. It is the same workflow the Claude Code, Cursor, and Codex plugins
 ship, built on Amp's plugin API.
 
 ## Install
@@ -40,12 +40,13 @@ amp plugins list
 
 | Skill | What it does |
 |---|---|
-| `bitfab:setup` | Instrument workflows, modify existing traces, inspect, replay, database snapshots, templates, analyze the repo |
-| `bitfab:assistant` | Retired. Says so and suggests asking the agent directly instead |
 | `bitfab:update` | Update the plugin and the Bitfab SDK |
 
-Ask Amp for a skill by name, e.g. `bitfab:setup instrument the checkout agent`,
-or invoke one from the command palette with `skill: invoke`.
+To set up tracing or replay, tell Amp what you want, e.g. "trace the checkout
+agent with Bitfab". It follows [Set Up Bitfab](https://docs.bitfab.ai/setup).
+
+Ask Amp for the skill by name, e.g. `bitfab:update sdk`,
+or invoke it from the command palette with `skill: invoke`.
 
 ## Tools
 
@@ -64,4 +65,4 @@ Or `git -C ~/.config/amp/plugins/bitfab pull`, then `plugins: reload`.
 ## Requirements
 
 - Node 18 or newer (the plugin's local commands run under node)
-- A Bitfab account. The setup skill signs you in when it needs to.
+- A Bitfab account. `npx bitfab login` signs you in.

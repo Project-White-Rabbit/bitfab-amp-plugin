@@ -5,7 +5,7 @@ describe("platform", () => {
         expect(platform.authPath).toBe("amp");
         expect(platform.displayName).toBe("Amp");
         expect(platform.cliBinary).toBe("amp");
-        expect(platform.loginHint).toBe("bitfab:setup login");
+        expect(platform.loginHint).toBe("npx bitfab login");
     });
     it("updates through the CLI, since amp plugins update skips git-clone installs", () => {
         expect(platform.pluginUpdateCommands).toEqual([

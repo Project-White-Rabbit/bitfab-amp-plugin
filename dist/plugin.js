@@ -3,7 +3,7 @@ import { z } from "zod";
 import { platform } from "./platform.js";
 import { getVersion } from "./version.js";
 export const description = "Bitfab: capture real runs of your AI features as traces, replay them against current code, and verify the change helped";
-const SKILLS = ["setup", "assistant", "update"];
+const SKILLS = ["update"];
 function toolInputSchema(shape) {
     return z.toJSONSchema(z.object(shape), {
         unrepresentable: "any",

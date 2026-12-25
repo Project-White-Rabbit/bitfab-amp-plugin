@@ -1,7 +1,6 @@
 export const platform = {
     authPath: "amp",
-    loginHint: "bitfab:setup login",
-    setupHint: "bitfab:setup",
+    loginHint: "npx bitfab login",
     updateHint: "bitfab:update",
     repo: "Project-White-Rabbit/bitfab-amp-plugin",
     remotePackageJsonPath: "package.json",
