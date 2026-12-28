@@ -18345,8 +18345,18 @@ function captureAmpAgentEnd(args) {
   return runAmpCapture("Stop", args);
 }
 // ../bitfab-plugin-lib/dist/hooks/sessionStart.js
+import path8 from "path";
+function sessionProjectRoot() {
+  const root = [
+    process.env.CLAUDE_PROJECT_DIR,
+    process.env.CURSOR_PROJECT_DIR
+  ].find((dir) => dir && path8.isAbsolute(dir));
+  return root ?? process.cwd();
+}
 async function collectSessionStartMessages(currentVersion, platform, pluginRoot, scriptUrl) {
   const messages = [];
+  const projectRoot = sessionProjectRoot();
+  process.env.BITFAB_PROJECT_ROOT ??= projectRoot;
   const devBuildActive = isDevBuildActive(platform, scriptUrl);
   const prefix = devBuildActive ? "[Bitfab Dev]" : "[Bitfab]";
   if (devBuildActive && pluginRoot) {
@@ -18386,7 +18396,7 @@ async function collectSessionStartMessages(currentVersion, platform, pluginRoot,
     } catch {}
   }
   try {
-    const outdated = checkForSdkUpdatesOffline(process.cwd()).filter((s) => s.updateAvailable && s.latest);
+    const outdated = checkForSdkUpdatesOffline(projectRoot).filter((s) => s.updateAvailable && s.latest);
     if (outdated.length > 0) {
       const lines = [
         `${prefix} SDK update${outdated.length > 1 ? "s" : ""} available:`
@@ -19376,13 +19386,13 @@ var platform = {
 
 // src/version.ts
 import fs12 from "fs";
-import path8 from "path";
+import path9 from "path";
 import { fileURLToPath as fileURLToPath2 } from "url";
 function readPluginVersion() {
-  const moduleDir = path8.dirname(fileURLToPath2(import.meta.url));
+  const moduleDir = path9.dirname(fileURLToPath2(import.meta.url));
   const candidates = [
-    path8.join(moduleDir, "..", "package.json"),
-    path8.join(moduleDir, "package.json")
+    path9.join(moduleDir, "..", "package.json"),
+    path9.join(moduleDir, "package.json")
   ];
   for (const candidate of candidates) {
     try {
