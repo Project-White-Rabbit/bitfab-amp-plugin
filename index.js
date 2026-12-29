@@ -17619,7 +17619,7 @@ var semver2 = __toESM(require_semver2(), 1);
 
 // ../bitfab-plugin-lib/dist/bakedSdkVersions.js
 var BAKED_SDK_VERSIONS = {
-  typescript: "0.89.16",
+  typescript: "0.89.17",
   python: "0.90.20",
   ruby: "0.88.5",
   go: "0.88.5"
