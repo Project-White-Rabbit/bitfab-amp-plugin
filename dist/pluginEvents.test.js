@@ -99,7 +99,7 @@ describe("session start notices", () => {
         expect(notify).not.toHaveBeenCalled();
     });
 });
-describe("replay tagging", () => {
+describe("scenario run tagging", () => {
     async function toolCall(tool, input) {
         const handlers = await registeredHandlers();
         return handlers.get("tool.call")?.({
@@ -109,7 +109,7 @@ describe("replay tagging", () => {
             thread: { id: "T-0f3c" },
         });
     }
-    it.skipIf(process.platform === "win32")("exports the thread id before a replay command under either name", async () => {
+    it.skipIf(process.platform === "win32")("exports the thread id before a scenario runner command under either name", async () => {
         for (const command of ["bitfab-replay", "bitfab-run-scenarios"]) {
             expect(await toolCall("Bash", {
                 cmd: `pnpm exec ${command} --registry r.ts summarize`,

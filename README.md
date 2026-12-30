@@ -1,7 +1,7 @@
 # bitfab-amp-plugin
 
 Bitfab plugin for [Amp](https://ampcode.com): capture real runs of your AI
-features as traces, replay them against your current code, and verify the
+features as traces, run them again on your current code, and verify the
 change helped, all from Amp.
 
 The plugin registers one skill, the Bitfab tools, and the local commands the
@@ -42,7 +42,7 @@ amp plugins list
 |---|---|
 | `bitfab:update` | Update the plugin and the Bitfab SDK |
 
-To set up tracing or replay, tell Amp what you want, e.g. "trace the checkout
+To set up tracing or run scenarios, tell Amp what you want, e.g. "trace the checkout
 agent with Bitfab". It follows [Set Up Bitfab](https://docs.bitfab.ai/setup).
 
 Ask Amp for the skill by name, e.g. `bitfab:update sdk`,
